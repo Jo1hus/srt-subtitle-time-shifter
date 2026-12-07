@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shift every subtitle timestamp by a signed millisecond offset and download the corrected SRT.">
+  <title>SRT Subtitle Time Shifter</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="browser.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SRT Subtitle Time Shifter</h1>
+    <p>Shift every subtitle timestamp by a signed millisecond offset and download the corrected SRT.</p>
+  </header>
+  <form>
+    <label for="file">Open a UTF-8 text file (optional)</label>
+    <input type="file" id="file" accept=".txt,.json,.jsonl,.csv,.md,.srt,text/*,application/json">
+    <label for="input">SRT subtitles</label>
+    <textarea id="input" spellcheck="false"></textarea>
+    <div id="extra-box" hidden>
+      <label id="extra-label" for="extra"></label>
+      <textarea id="extra" class="short" spellcheck="false"></textarea>
+    </div>
+    <div class="actions">
+      <button type="submit">Shift subtitles</button>
+      <button id="example" class="secondary" type="button">Try example</button>
+    </div>
+  </form>
+  <section>
+    <label for="output">Result</label>
+    <p id="status" role="status"></p>
+    <textarea id="output" readonly spellcheck="false"></textarea>
+    <div class="actions">
+      <button id="download" type="button" disabled>Download</button>
+      <button id="copy" class="secondary" type="button" disabled>Copy</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
